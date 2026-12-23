@@ -37,7 +37,34 @@ textarea{width:100%;min-height:110px;resize:vertical;border:1px solid #bdcfc4;bo
  body:has(.strategos-print-target) .strategos-print-target .strategos-round-select{display:none!important}
  .strategos-report-dimensions article{break-inside:avoid}
 }
-</style><link rel="stylesheet" href="./game-theme.css?v=20261223-premium2"></head><body class="app-shell app-student"><header class="app-header"><div class="brand-lockup"><div class="brand-mark" aria-hidden="true"><span>S</span></div><div class="brand-copy"><div class="brand-eyebrow">UNIVERSIDAD DE JAÉN <span aria-hidden="true">/</span> LABORATORIO DE DECISIONES</div><h1>STRATEGOS <span>IA</span></h1><small>SIMULACIÓN DE DIRECCIÓN ESTRATÉGICA</small></div></div><div class="header-meta"><span class="meta-chip"><span class="meta-dot" aria-hidden="true"></span> Simulación en equipo</span><span class="meta-chip">4 rondas</span><span id="headstatus" class="pill" aria-live="polite">Conectando…</span></div></header><main class="wrap"><div class="topnav"><div class="tabs" id="tabs"><button data-role="alumno" class="active">🎮 Portal del estudiante</button><button data-role="reglas">📚 Reglas del juego</button><a href="./guia-alumnado.html" target="_blank" rel="noopener noreferrer" class="manual-link">📖 Manual ilustrado</a></div><span class="pill">Aprende · Decide · Compite</span></div><section id="view"></section><p class="footer">Portal del estudiante · Datos ficticios y resultados docentes, no predicciones comerciales. La partida se guarda de forma compartida en Supabase.</p></main><script src="./sync.js"></script><script src="./strategic-choices.js?v=20261106-1"></script><script src="./advisor.js?v=20261102-1"></script><script src="./reports.js?v=20261102-1"></script><script src="./score-audit.js?v=20261109-1"></script><script src="./secret-events.js?v=20261111-1"></script><script src="./archive-history.js?v=20261223-1"></script><script>
+</style><link rel="stylesheet" href="./game-theme.css?v=20261223-premium2"><link rel="stylesheet" href="./workspace-v2.css?v=20261223-1"></head><body class="workspace-2026 app-student"><div class="workspace-shell">
+ <aside class="workspace-sidebar" aria-label="Navegación de STRATEGOS IA">
+  <div class="side-brand"><div class="side-brand-symbol" aria-hidden="true">S<span>.</span></div><div><strong>STRATEGOS <em>IA</em></strong><span>BUSINESS SIMULATION</span></div></div>
+  <div class="side-campus"><span class="campus-dot" aria-hidden="true"></span> UNIVERSIDAD DE JAÉN</div>
+  <div class="side-section-label">NAVEGACIÓN</div>
+  <nav class="topnav" aria-label="Navegación general"><div class="tabs" id="tabs"><button data-role="alumno" class="active"><span class="side-item-icon" aria-hidden="true">⌂</span> Portal del estudiante</button><button data-role="reglas"><span class="side-item-icon" aria-hidden="true">≡</span> Reglas de la simulación</button></div></nav>
+  <div id="contextnav" class="context-nav" aria-label="Navegación de la partida"></div>
+  <div class="sidebar-spacer"></div>
+  <div class="sidebar-progress">
+   <div class="side-progress-head"><span>PROGRESO DE LA PARTIDA</span><strong id="sidebarround">01 / 04</strong></div>
+   <div class="side-progress-track" aria-hidden="true"><span id="sideprogressfill"></span></div>
+   <p id="sidebarphase">Preparando el simulador</p>
+  </div>
+  <div class="sidebar-utilities"><a href="./guia-alumnado.html" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">↗</span> Manual del juego</a></div>
+  <div class="side-footnote">STRATEGOS IA <span>© UJA · 2026</span></div>
+ </aside>
+ <div class="workspace-main">
+  <header class="workspace-toolbar">
+   <div class="toolbar-location"><span>PLATAFORMA ACADÉMICA</span><div><b id="workspacepage">Portal del estudiante</b><span class="toolbar-chevron"> / </span><span id="workspacecontext">Simulación empresarial</span></div></div>
+   <div class="toolbar-actions"><span class="toolbar-environment"><i aria-hidden="true"></i> ENTORNO DE SIMULACIÓN</span><span id="headstatus" class="pill" aria-live="polite">Conectando…</span></div>
+  </header>
+  <main class="wrap workspace-content">
+   
+   <section id="view" aria-live="polite"></section>
+   <p class="footer">Portal del alumnado · Simulación didáctica con resultados ficticios. La partida se sincroniza mediante Supabase.</p>
+  </main>
+ </div>
+ </div><script src="./sync.js"></script><script src="./strategic-choices.js?v=20261106-1"></script><script src="./advisor.js?v=20261102-1"></script><script src="./reports.js?v=20261102-1"></script><script src="./score-audit.js?v=20261109-1"></script><script src="./secret-events.js?v=20261111-1"></script><script src="./archive-history.js?v=20261223-1"></script><script>
 'use strict';const KEY='strategos_ia_v1';const names=['Strategos Alpha','Strategos Beta','Strategos Gamma','Strategos Delta'];const formats=new Intl.NumberFormat('es-ES',{maximumFractionDigits:0});const euro=n=>formats.format(Math.round(n))+' €';const fmt=n=>formats.format(n);const $=id=>document.getElementById(id);const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 function defaults(){return {round:1,phase:'decisions',event:'normal',teams:names.map((name,i)=>({id:i+1,name,code:'UJA'+(i+1)+'26',cash:250000,capacity:12500,quality:50,eco:50,market:50,tech:50,last:null,history:[],decision:null,submitted:false})),log:[],results:[]}}let db=defaults(),version=0,remoteReady=false,remoteError='',teamCode='',teacherAuthenticated=false;
 let localVideoUrls=[];try{localVideoUrls=JSON.parse(localStorage.getItem('strategos_ia_video_overrides')||'[]')}catch{localVideoUrls=[]}
