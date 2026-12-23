@@ -20,7 +20,7 @@ function loadEngine(){
    throw Error('Unexpected RPC '+name);
  }};
  const factory=new Function('StrategicChoices','SecretEvents','CBCSync','localStorage','document','StrategosArchives','StrategosReports','StrategosScoreAudit','StrategosAdvisor','alert','console',inline.slice(0,end)+'\nreturn {setDb(x){db=x;},getDb(){return db;},compute,execute,nextRound,cumulativeStandings,finalEvaluation,videoSource,quickBrief,valid};');
- const engine=factory(choices,crisis,mockSync,{getItem:()=>null},{getElementById:()=>({}),querySelectorAll:()=>[]},{refresh:async()=>{}},{},{},{},msg=>{throw Error('Unexpected alert: '+msg)},console);
+ const engine=factory(choices,crisis,mockSync,{getItem:()=>null},{getElementById:()=>({dataset:{}}),querySelectorAll:()=>[]},{refresh:async()=>{}},{},{},{},msg=>{throw Error('Unexpected alert: '+msg)},console);
  return {engine,calls,crisis};
 }
 
