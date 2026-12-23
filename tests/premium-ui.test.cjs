@@ -101,3 +101,37 @@ test('Budget is informative and secret event / video flows are preserved',()=>{
   assert.match(inline,/quickBrief\(0\)/);
  }
 });
+
+test('The lateral navigation follows student, teacher and rules modes without changing stored game data',()=>{
+ for(const file of ['index.html','profesor.html']){
+  const html=fs.readFileSync(path.join(dir,file),'utf8');
+  const inline=html.substring(html.lastIndexOf('<script>')+8,html.lastIndexOf('</script>'));
+  const src=inline.slice(0,inline.indexOf("\ndocument.addEventListener('click'"));
+  const nodes={
+   contextnav:{hidden:true,innerHTML:'',appendChild(node){this.child=node}},
+   sidebarround:{},sideprogressfill:{style:{}},sidebarphase:{},workspacepage:{},workspacecontext:{}
+  };
+  const doc={getElementById:id=>nodes[id]||null,querySelector:()=>({id:'student-menu'})};
+  const factory=new Function('localStorage','document',src+'\nreturn {studentEntry,studentRoundIntro,teacherOverview,workspaceSidebarSync,setAccess(roleName,authOn,teacherOn){role=roleName;auth=authOn;teacherAuthenticated=teacherOn;},setRound(n,phase){db.round=n;db.phase=phase;}};');
+  const ui=factory({getItem:()=>null},doc);
+  ui.setRound(3,'decisions');
+  ui.setAccess('alumno',true,false);
+  ui.workspaceSidebarSync();
+  assert.equal(nodes.contextnav.child.id,'student-menu');
+  assert.equal(nodes.sidebarround.textContent,'03 / 04');
+  assert.match(nodes.contextnav.innerHTML,/MI ESPACIO/);
+  assert.match(ui.studentRoundIntro(),/TOMA DE DECISIONES/);
+  ui.setRound(3,'results');
+  assert.match(ui.studentRoundIntro(),/RESULTADOS PUBLICADOS/);
+  ui.setAccess('prof',false,true);
+  ui.workspaceSidebarSync();
+  assert.match(nodes.contextnav.innerHTML,/teacher-codes/);
+  assert.match(nodes.contextnav.innerHTML,/teacher-videos/);
+  assert.match(ui.teacherOverview(),/RONDA ACTUAL/);
+  ui.setAccess('reglas',false,false);
+  ui.workspaceSidebarSync();
+  assert.equal(nodes.contextnav.hidden,true);
+  assert.ok(ui.studentEntry().includes('id="teamcode"'));
+  assert.ok(ui.studentEntry().includes('id="login"'));
+ }
+});
