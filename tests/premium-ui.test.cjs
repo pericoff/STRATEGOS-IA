@@ -27,7 +27,7 @@ test('Both entrypoints now use a genuine two-column workspace and distinct teach
   assert.match(html,/id="sideprogressfill"/);
   assert.match(html,/id="headstatus"/);
   assert.match(html,/id="view"/);
-  assert.match(html,/workspace-v2\\.css\\?v=20261223-1/);
+  assert.ok(html.includes('workspace-v2.css?v=20261223-1'));
   assert.match(html,/class="topnav"/);
   assert.match(html,/class="tabs"/);
   assert.ok(html.includes('teacherOverview()+html'));
@@ -56,10 +56,10 @@ test('Both entrypoints now use a genuine two-column workspace and distinct teach
 test('Stage and access modules are independently renderable',()=>{
  for(const file of ['index.html','profesor.html']){
   const {html}=page(file);
-  assert.match(html,/function studentEntry\\(\\)/);
-  assert.match(html,/function studentRoundIntro\\(\\)/);
-  assert.match(html,/function teacherOverview\\(\\)/);
-  assert.match(html,/function workspaceSidebarSync\\(\\)/);
+  assert.ok(html.includes('function studentEntry()'));
+  assert.ok(html.includes('function studentRoundIntro()'));
+  assert.ok(html.includes('function teacherOverview()'));
+  assert.ok(html.includes('function workspaceSidebarSync()'));
   assert.ok(html.includes('id="teamcode"'));
   assert.ok(html.includes('id="studentVideo"'));
   assert.ok(html.includes('id="studentDecisions"'));
