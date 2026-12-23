@@ -360,7 +360,7 @@ button,button.secondary,button.danger{
  box-shadow:none!important;
  transition:background .16s ease,color .16s ease,border-color .16s ease,transform .16s ease,box-shadow .16s ease;
 }
-button{background:#0b8d7e;color:#fff;border-color:#0b8d7e}
+button{background:#087f72;color:#fff;border-color:#087f72}
 button:hover:not(:disabled){background:#086f67;color:#fff;box-shadow:0 6px 16px rgba(11,141,126,.19)!important;transform:translateY(-1px)}
 button:active:not(:disabled){transform:translateY(0)}
 button.secondary,.idea-presets button{background:#f0f5f8!important;color:#40586b!important;border-color:#dbe5ed!important}
@@ -388,7 +388,7 @@ label{color:#394b62;font-size:12px;font-weight:790;letter-spacing:.015em}
 .fieldhelp{color:#7a8798;font-size:11px;line-height:1.48}
 #event{background:#f0faf7!important;border:1px solid #b9e8dc!important;font-weight:740;color:#12695f!important}
 #eventdesc{color:#657b88}
-#execute,#next{background:#0b8d7e;border-color:#0b8d7e}
+#execute,#next{background:#087f72;border-color:#087f72}
 #forceClose{background:#f7f1e5!important;border-color:#e9dfc5!important;color:#7a602d!important}
 #reset{margin-left:2px}
 #export{color:#43586f!important}
