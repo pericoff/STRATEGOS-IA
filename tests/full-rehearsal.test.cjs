@@ -19,7 +19,7 @@ function loadEngine(){
    if(name==='cbc_archive_current')return {archived:true,ok:true};
    throw Error('Unexpected RPC '+name);
  }};
- const factory=new Function('StrategicChoices','SecretEvents','CBCSync','localStorage','document','StrategosArchives','StrategosReports','StrategosScoreAudit','StrategosAdvisor','alert','console',inline.slice(0,end)+'\nreturn {setDb(x){db=x;},getDb(){return db;},compute,execute,nextRound,cumulativeStandings,finalEvaluation,videoSource,valid};');
+ const factory=new Function('StrategicChoices','SecretEvents','CBCSync','localStorage','document','StrategosArchives','StrategosReports','StrategosScoreAudit','StrategosAdvisor','alert','console',inline.slice(0,end)+'\nreturn {setDb(x){db=x;},getDb(){return db;},compute,execute,nextRound,cumulativeStandings,finalEvaluation,videoSource,quickBrief,valid};');
  const engine=factory(choices,crisis,mockSync,{getItem:()=>null},{getElementById:()=>({}),querySelectorAll:()=>[]},{refresh:async()=>{}},{},{},{},msg=>{throw Error('Unexpected alert: '+msg)},console);
  return {engine,calls,crisis};
 }
@@ -86,4 +86,35 @@ test('Complete four rounds, score alignment and secret crisis carry into R4',asy
  assert.equal(final.entries[0].final,88.25);
  assert.equal(final.entries[1].final,82.65);
  assert.equal(calls.filter(v=>v==='cbc_archive_current').length,1,'R4 should autoarchive once');
+});
+
+test('The five video phases include a concise operational summary matching the rules',()=>{
+ const {engine}=loadEngine();
+ const expected=[
+  ['Presentación','no hay entrega'],
+  ['Ronda 1','estrategia elegida'],
+  ['Ronda 2','no hay campo escrito obligatorio'],
+  ['Ronda 3','20–1.500 caracteres'],
+  ['Ronda 4','La clasificación será la media de las cuatro rondas']
+ ];
+ for(let i=0;i<5;i++){
+  const summary=engine.quickBrief(i);
+  assert.match(summary,/Resumen rápido/);
+  assert.ok(summary.includes(expected[i][0]),'Missing phase title '+i);
+  assert.ok(summary.includes(expected[i][1]),'Missing delivery instruction '+i);
+  assert.match(summary,/150\\.000 €/);
+  assert.match(summary,/15\\.000 €/);
+  assert.match(summary,/Qué hacer/);
+  assert.match(summary,/Límites económicos/);
+  assert.match(summary,/Qué entregar/);
+ }
+ assert.match(engine.quickBrief(3),/Primero envía la iniciativa y las siete decisiones/);
+ assert.match(engine.quickBrief(3),/La respuesta es necesaria para el cierre normal/);
+ assert.match(engine.quickBrief(4),/la crisis de R3 no se responde otra vez/);
+ assert.equal(engine.quickBrief(5),'');
+ for(const name of ['profesor.html','index.html']){
+  const html=fs.readFileSync(path.join(dir,name),'utf8');
+  assert.match(html,/videoPlayer\\(url\\)<\\/div>\\$\\{quickBrief\\(n\\)\\}/);
+  assert.match(html,/videoPlayer\\(url\\)<\\/div>\\$\\{quickBrief\\(0\\)\\}/);
+ }
 });
