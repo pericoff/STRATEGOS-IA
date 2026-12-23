@@ -1,5 +1,18 @@
 # STRATEGOS IA
 
+## Histórico permanente de partidas
+
+**STRATEGOS IA mantiene una única partida activa a la vez**, y conserva en Supabase copias consultables de partidas anteriores. No se habilitan grupos jugando simultáneamente; esa ampliación requeriría separar las sesiones por identificador y adaptar todos los RPC de alumnado.
+
+- En el **panel del profesor**, sección **Histórico de partidas**, indica opcionalmente un nombre como `Organización de Empresas · Grupo A · 2026/27` y pulsa **Guardar nombre**. Se comparte entre los profesores de la partida.
+- **Guardar copia ahora** permite archivar una partida parcial o finalizada **sin modificar ni cerrar** la sesión activa. En el histórico se guardan las cuatro rondas disponibles, las puntuaciones, decisiones e indicadores económicos y ambientales, si los hay.
+- Cuando se **publica la cuarta ronda**, la aplicación guarda automáticamente los resultados en el histórico privado.
+- Al usar **Archivar y reiniciar partida**, una operación transaccional primero guarda la partida si tiene actividad y después la reinicia con códigos nuevos; si falla el archivado, no se realiza el reinicio. Incluso la antigua RPC `cbc_reset()` realiza la copia antes de reiniciar.
+- Desde **Actualizar histórico**, el profesorado puede abrir las clasificaciones y resultados por ronda en modo de solo lectura y descargar CSV. En las partidas parciales la media mostrada es provisional; con cuatro rondas es definitiva.
+- **Privacidad:** el alumnado no tiene acceso al histórico. Las funciones requieren autenticación docente autorizada por `cbc_teachers`; los códigos de acceso de los equipos se excluyen al consultar una copia antigua. Las tablas de histórico no se publican directamente por la API.
+- **Instalación:** ejecutar la migración `supabase/archive-history.sql` en el proyecto conectado **antes de desplegar** `archive-history.js` y las modificaciones de `index.html` / `profesor.html`. No usar `supabase/setup.sql` para actualizar un proyecto existente. Esta migración no cambia `cbc_game`, no borra partidas ni toca otras simulaciones.
+- **Pruebas:** `node --test tests/*.test.cjs`. Las pruebas de migración se realizan en transacciones `BEGIN ... ROLLBACK`.
+
 ## Evento secreto extraordinario · ronda 3 (noviembre de 2026)
 
 Esta función se incorpora **dentro de la ronda 3**, sin crear una quinta ronda ni reemplazar la iniciativa estratégica cerrada. Los cinco escenarios son: ruptura de suministro, nuevo competidor, nueva regulación ambiental, tecnología disruptiva y contracción económica.
