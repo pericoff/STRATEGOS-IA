@@ -132,3 +132,12 @@ table input[type="number"]{min-width:90px}
 @media(max-width:650px){.wrap{padding:16px 11px 50px}header{padding:20px 15px}.card{padding:17px;border-radius:16px}.hero,.video-stage,.idea-banner{padding:21px 16px}.hero h2,.video-stage h2{font-size:29px}.kpi{padding:14px}#decisions>.two{grid-template-columns:1fr}.topnav .tabs{gap:4px}.topnav .tabs a,.topnav .tabs button{font-size:12px;padding:9px 10px}.canvas-grid{grid-template-columns:1fr}.brief-grid{grid-template-columns:1fr}.grid{grid-template-columns:repeat(auto-fit,minmax(135px,1fr))}table{font-size:12px}th,td{padding:9px 6px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}button{transition:none}}
 @media print{header,.topnav,.student-menu,.footer,.hero{display:none!important}.card,.brief-item{box-shadow:none!important}.wrap{max-width:none;padding:0}body{background:white}h2{color:#29245f!important}}
+
+/* Resumen didáctico junto a los vídeos de cada ronda */
+.round-quick{margin:17px 0 12px;padding:16px;background:#f5f8ff;color:#282957;border:1px solid #d9e3fa;border-left:4px solid #6655c9;border-radius:14px}
+.round-quick>strong{display:block;font-size:15px;line-height:1.4;color:#332c78}
+.round-quick-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:11px}
+.round-quick-item{padding:11px 12px;border:1px solid #e0e5f1;background:#fff;border-radius:10px;line-height:1.45}
+.round-quick-item b{display:block;margin-bottom:4px;font-size:12px;color:#4d429e}
+.round-quick-item p{margin:0;font-size:13px;color:#35334d}
+@media(max-width:760px){.round-quick-grid{grid-template-columns:1fr}.round-quick{padding:13px}.round-quick-item{padding:10px 12px}}
