@@ -102,8 +102,8 @@ test('The five video phases include a concise operational summary matching the r
   assert.match(summary,/Resumen rápido/);
   assert.ok(summary.includes(expected[i][0]),'Missing phase title '+i);
   assert.ok(summary.includes(expected[i][1]),'Missing delivery instruction '+i);
-  assert.match(summary,/150\\.000 €/);
-  assert.match(summary,/15\\.000 €/);
+  assert.ok(summary.includes('150.000 €'));
+  assert.ok(summary.includes('15.000 €'));
   assert.match(summary,/Qué hacer/);
   assert.match(summary,/Límites económicos/);
   assert.match(summary,/Qué entregar/);
@@ -114,7 +114,7 @@ test('The five video phases include a concise operational summary matching the r
  assert.equal(engine.quickBrief(5),'');
  for(const name of ['profesor.html','index.html']){
   const html=fs.readFileSync(path.join(dir,name),'utf8');
-  assert.match(html,/videoPlayer\\(url\\)<\\/div>\\$\\{quickBrief\\(n\\)\\}/);
-  assert.match(html,/videoPlayer\\(url\\)<\\/div>\\$\\{quickBrief\\(0\\)\\}/);
+  assert.ok(html.includes('videoPlayer(url)}</div>${quickBrief(n)}'));
+  assert.ok(html.includes('videoPlayer(url)}</div>${quickBrief(0)}'));
  }
 });
