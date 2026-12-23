@@ -242,6 +242,11 @@ p{line-height:1.64}
 .meta-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#32d9b8;box-shadow:0 0 0 4px rgba(50,217,184,.12)}
 .app-header #headstatus{color:#d8fff7!important;border-color:rgba(57,214,178,.32)!important;background:rgba(21,151,134,.20)!important}
 .app-header #headstatus:before{content:"";width:6px;height:6px;border-radius:50%;background:#50d5b9;display:inline-block;margin-right:3px}
+.app-header #headstatus[data-connection="offline"]{background:rgba(222,108,116,.15)!important;border-color:rgba(241,147,149,.4)!important;color:#ffdddd!important}
+.app-header #headstatus[data-connection="offline"]:before{background:#ff9698}
+.app-header #headstatus[data-connection="auth"]{background:rgba(198,218,237,.11)!important;border-color:rgba(198,218,237,.25)!important;color:#d7e6f4!important}
+.app-header #headstatus[data-connection="auth"]:before{background:#b4c6d9}
+
 .wrap{max-width:1240px;padding:24px 20px 82px}
 .topnav{
  position:sticky;top:10px;z-index:25;
