@@ -1,0 +1,291 @@
+/* STRATEGOS IA — Workspace 2026 / interface architecture v2
+   App shell, left-hand console navigation, editorial landing and
+   teacher decision desk. Presentation only: does not modify scoring. */
+:root{--ws-navy:#101725;--ws-navy-2:#1b2638;--ws-canvas:#f0f3f8;--ws-card:#fff;--ws-ink:#172239;--ws-muted:#64748b;--ws-border:#e1e7ee;--ws-accent:#04b89d;--ws-accent-soft:#e7f8f2;--ws-blue:#4079c3}
+body.workspace-2026{background:var(--ws-canvas)!important;color:var(--ws-ink);font:14px/1.6 Inter,"Segoe UI",system-ui,sans-serif;overflow-x:hidden}
+body.workspace-2026 *{box-sizing:border-box}
+.workspace-shell{display:grid;grid-template-columns:258px minmax(0,1fr);align-items:start;min-height:100vh}
+.workspace-sidebar{
+ position:sticky;top:0;height:100vh;min-height:640px;display:flex;flex-direction:column;z-index:35;overflow-y:auto;scrollbar-width:thin;
+ background:
+ radial-gradient(ellipse 180px 200px at -24% 0,rgba(0,191,165,.10),transparent),
+ linear-gradient(165deg,#111b2c,#111827 85%)!important;
+ color:#f0f6fc;padding:27px 15px 19px;border-right:1px solid #293849;
+}
+.workspace-sidebar:before{content:"";position:absolute;top:20px;right:11px;width:50px;height:50px;background:radial-gradient(#49d5b9 1px,transparent 1px);background-size:9px 9px;opacity:.11;pointer-events:none}
+.side-brand{display:flex;align-items:center;gap:12px;padding:4px 10px 24px;border-bottom:1px solid rgba(255,255,255,.085)}
+.side-brand-symbol{width:45px;height:45px;display:grid;place-items:center;flex:none;border:1px solid #65d8c744;border-radius:13px;font-size:26px;font-weight:900;letter-spacing:-.09em;color:#eafff8;background:linear-gradient(135deg,#0d907e,#124c5f);box-shadow:0 12px 25px #00000020}
+.side-brand-symbol span{color:#77f0d7}
+.side-brand strong{display:block;color:#f8fffe;font-size:17px;font-weight:850;letter-spacing:-.045em;line-height:1.05;white-space:nowrap}
+.side-brand strong em{font-style:normal;color:#4ce1c3}
+.side-brand>div:last-child>span{display:block;font-size:9px;letter-spacing:.11em;color:#95aab9;font-weight:760;margin-top:8px;white-space:nowrap}
+.side-campus{display:flex;gap:9px;align-items:center;padding:20px 11px 22px;color:#99b2c2;letter-spacing:.09em;font-size:10px;font-weight:800}
+.campus-dot{height:6px;width:6px;border-radius:50%;background:#32d9b8;box-shadow:0 0 0 4px #30d9af16}
+.side-section-label{display:block;color:#72879b;font-size:9px;font-weight:830;letter-spacing:.16em;margin:12px 12px 8px}
+.workspace-sidebar .topnav{
+ display:block;position:static;top:auto;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important;background:transparent!important;backdrop-filter:none;border-radius:0!important
+}
+.workspace-sidebar .topnav .tabs{display:flex;flex-direction:column;align-items:stretch;gap:5px;width:100%}
+.workspace-sidebar .topnav .tabs button,.workspace-sidebar .topnav .tabs button.active{
+ display:flex!important;justify-content:flex-start!important;align-items:center!important;gap:10px;min-height:46px;
+ background:transparent!important;border:1px solid transparent!important;box-shadow:none!important;color:#9eafbf!important;
+ padding:12px 14px!important;border-radius:10px!important;font-size:12px!important;font-weight:740!important;text-align:left;white-space:normal
+}
+.workspace-sidebar .topnav .tabs button:hover:not(:disabled){background:#ffffff0e!important;color:#fff!important}
+.workspace-sidebar .topnav .tabs button.active{background:#13c3a31b!important;border-color:#27bda12f!important;color:#60ead1!important;box-shadow:inset 3px 0 0 #28d9b9!important}
+.side-item-icon{display:inline-grid;place-items:center;flex:none;width:24px;height:24px;font-size:20px;font-weight:500;line-height:1}
+.context-nav{margin-top:19px;border-top:1px solid #ffffff0d;padding-top:13px;min-height:0}
+.context-nav[hidden]{display:none}
+.side-section-label--nested{margin:8px 12px 12px}
+.teacher-sidenav{display:flex;flex-direction:column;gap:5px;padding:0 2px}
+.teacher-sidenav a{display:block;color:#aab8c7;text-decoration:none;padding:10px 13px;border-radius:9px;border:1px solid transparent;font-size:12px;font-weight:660;line-height:1.35}
+.teacher-sidenav a:hover{color:#f3fff9;background:#ffffff0f;border-color:#ffffff12}
+.workspace-sidebar .student-menu{
+ display:flex!important;flex-direction:column;align-items:stretch;gap:5px;padding:0!important;
+ border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;margin:0!important;overflow:visible!important
+}
+.workspace-sidebar .student-menu button,.workspace-sidebar .student-menu button:nth-child(n):not(.active),.workspace-sidebar .student-menu button.active{
+ flex:auto!important;display:flex;justify-content:flex-start;text-align:left;
+ background:transparent!important;border:1px solid transparent!important;border-radius:10px!important;
+ box-shadow:none!important;color:#b1bfcc!important;font-size:12px!important;font-weight:700!important;margin:0!important;padding:12px 15px!important;white-space:normal!important
+}
+.workspace-sidebar .student-menu button.active{
+ background:rgba(22,202,165,.16)!important;color:#66f3d9!important;border-color:#25d3b63b!important;
+ box-shadow:inset 3px 0 0 #21d8b8!important
+}
+.workspace-sidebar .student-menu button:hover:not(:disabled){background:#ffffff0e!important;color:#fff!important}
+.sidebar-spacer{flex:1;min-height:20px}
+.sidebar-progress{margin:22px 4px 10px;padding:17px 15px;border-radius:13px;border:1px solid #ffffff13;background:linear-gradient(140deg,#243348b7,#1d2b3a5c);box-shadow:inset 0 1px 0 #ffffff08}
+.side-progress-head{display:flex;align-items:center;justify-content:space-between;gap:5px;color:#8da6b6}
+.side-progress-head span{font-size:9px;font-weight:750;letter-spacing:.085em}
+.side-progress-head strong{font-size:13px;color:#e6fff6;font-variant-numeric:tabular-nums}
+.side-progress-track{height:6px;border-radius:10px;background:#ffffff22;margin:13px 0 9px;overflow:hidden}
+.side-progress-track span{display:block;height:100%;background:linear-gradient(90deg,#09b69e,#62eed0);border-radius:8px;width:25%;transition:width .25s ease}
+.sidebar-progress p{font-size:11px;color:#9bb2bf;margin:0}
+.sidebar-utilities{padding:10px 12px}
+.sidebar-utilities a{color:#b4c6cf;text-decoration:none;font-size:12px;font-weight:690}
+.sidebar-utilities a:hover{color:#fff}
+.sidebar-utilities a span{color:#5ce2c6;font-size:15px;margin-right:6px}
+.side-footnote{display:flex;justify-content:space-between;gap:6px;border-top:1px solid #ffffff13;color:#728899;margin:6px 6px 0;padding:16px 5px 0;font-size:9px;letter-spacing:.08em;font-weight:730}
+.side-footnote span{font-weight:550;letter-spacing:0}
+
+/* Utility toolbar, canvas and main content */
+.workspace-main{min-width:0;background:var(--ws-canvas);min-height:100vh}
+body.workspace-2026 header.workspace-toolbar{
+ position:sticky;top:0;z-index:21;min-height:81px;display:flex;align-items:center;justify-content:space-between;gap:18px;
+ padding:13px clamp(22px,3vw,54px);color:var(--ws-ink);border:0!important;border-bottom:1px solid #e1e7ee!important;
+ box-shadow:none!important;background:rgba(255,255,255,.98)!important;isolation:auto;overflow:visible
+}
+body.workspace-2026 header.workspace-toolbar:before,body.workspace-2026 header.workspace-toolbar:after{display:none!important}
+.toolbar-location>span{display:block;font-size:9px;color:#8fa0ad;letter-spacing:.16em;font-weight:800;margin-bottom:5px}
+.toolbar-location>div{display:flex;align-items:center;flex-wrap:wrap;font-size:14px;gap:8px}
+.toolbar-location b{font-size:15px;color:#162338;font-weight:810;letter-spacing:-.025em}
+.toolbar-chevron{font-size:15px;color:#aeb8c8}
+#workspacecontext{color:#758396;font-size:12px}
+.toolbar-actions{display:flex;align-items:center;justify-content:flex-end;gap:12px;flex-wrap:wrap}
+.toolbar-environment{display:flex;align-items:center;gap:8px;color:#8b9aac;font-size:9px;letter-spacing:.10em;font-weight:790;white-space:nowrap}
+.toolbar-environment i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#15b79e}
+body.workspace-2026 .workspace-toolbar #headstatus{display:inline-flex!important;align-items:center;background:#e8f8f2!important;color:#08776b!important;border:1px solid #bfe9da!important;border-radius:8px!important;font-size:11px;font-weight:790;padding:9px 12px;box-shadow:none!important}
+body.workspace-2026 .workspace-toolbar #headstatus:before{display:none!important}
+body.workspace-2026 .workspace-toolbar #headstatus[data-connection="offline"]{background:#fff1f1!important;color:#ab484d!important;border-color:#f6cbcb!important}
+body.workspace-2026 .workspace-toolbar #headstatus[data-connection="auth"]{background:#f0f3f8!important;color:#687b92!important;border-color:#dbe4ec!important}
+body.workspace-2026 .wrap.workspace-content{max-width:1450px!important;margin:0 auto;padding:32px clamp(22px,3vw,50px) 75px!important}
+body.workspace-2026 .workspace-content .footer{text-align:left;font-size:11px;color:#9ca8b6;border-top:1px solid #e0e6ee;padding:20px 0;margin-top:37px}
+.teacher-security-note{display:flex;align-items:center;gap:11px;margin:0 0 19px;padding:9px 13px;background:#eaf1f7;color:#62788b;border:1px solid #dfe7ef;border-radius:9px;font-size:11px}
+.security-lock{color:#4d8098;font-size:15px}
+
+/* Stronger content hierarchy: compact dashboard instead of old hero */
+body.workspace-2026 .card{border:1px solid #dfe6ee!important;border-radius:15px!important;background:#fff!important;box-shadow:0 9px 26px #1a28420a,0 1px 4px #1a284207!important;padding:25px!important;margin-bottom:21px}
+body.workspace-2026 h2,body.workspace-2026 h3,body.workspace-2026 h4{color:#172338}
+body.workspace-2026 .kpi,body.workspace-2026 .kpi:nth-child(n){
+ border:1px solid #e0e7f0!important;border-radius:13px!important;box-shadow:0 2px 6px #1a28420a!important;
+ background:#fff!important;padding:20px 20px 18px!important;min-height:106px
+}
+body.workspace-2026 .kpi b{font-size:clamp(23px,2.4vw,31px);color:#152239!important;letter-spacing:-.055em;font-weight:840}
+body.workspace-2026 .kpi:before{width:3px;top:20px;height:calc(100% - 40px);background:#12bba4}
+body.workspace-2026 .kpi:nth-child(4n+2):before{background:#4876ba}
+body.workspace-2026 .kpi:nth-child(4n+3):before{background:#dd9f4f}
+body.workspace-2026 .kpi:nth-child(4n+4):before{background:#818aab}
+body.workspace-2026 .grid{gap:14px;grid-template-columns:repeat(4,minmax(0,1fr));margin:0 0 20px}
+body.workspace-2026 .dashboard-heading{margin:0 0 19px}
+body.workspace-2026 .dashboard-heading h2{font-size:24px;margin:4px 0 0}
+body.workspace-2026 .dashboard-heading>.pill{background:#e8f8f2!important;border-color:#c7e9dd!important;color:#0c7d6e!important}
+body.workspace-2026 .section-kicker{display:block;font-size:10px;font-weight:850;color:#109c8a;letter-spacing:.15em}
+.teacher-stage{
+ display:grid;grid-template-columns:minmax(0,1fr) 156px;gap:23px;align-items:center;
+ min-height:236px;margin:0 0 26px;padding:27px 33px;border-radius:18px;
+ color:#fff;background:
+  radial-gradient(circle at 79% 4%,rgba(57,200,170,.20) 0%,transparent 35%),
+  linear-gradient(115deg,#101d31,#192b46 69%,#173b49);
+ border:1px solid #2f4152;box-shadow:0 14px 35px rgba(12,31,49,.16)
+}
+.teacher-stage-kicker{font-size:10px;color:#8af6d9;font-weight:830;letter-spacing:.16em}
+.teacher-stage h2{font-size:clamp(25px,2.7vw,35px);line-height:1.18;color:#fff!important;margin:14px 0 10px;letter-spacing:-.045em;font-weight:820}
+.teacher-stage h2 em{font-style:normal;color:#7ce6cc}
+.teacher-stage p{margin:0;color:#b4c8d3;font-size:12px;max-width:630px}
+.teacher-stage-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:19px}
+.teacher-stage-chips span{background:#ffffff13;border:1px solid #ffffff1a;border-radius:7px;padding:7px 10px;color:#d0ede8;font-size:9px;font-weight:830;letter-spacing:.07em}
+.teacher-stage-number{justify-self:end;min-width:135px;text-align:center;padding:17px 12px 14px;border:1px solid #ffffff22;border-radius:14px;background:#ffffff0b}
+.teacher-stage-number span,.teacher-stage-number small{display:block;color:#92b7b9;font-size:9px;font-weight:830;letter-spacing:.14em}
+.teacher-stage-number strong{display:block;font-size:68px;line-height:1.15;letter-spacing:-.09em;font-weight:900;color:#5ee1c2}
+.teacher-stage-number small{letter-spacing:.21em}
+.dashboard-split{display:grid;grid-template-columns:minmax(0,1.48fr) minmax(270px,.87fr);gap:18px;align-items:stretch;margin-bottom:20px}
+.dashboard-primary,.dashboard-secondary{min-width:0}
+.dashboard-split .card{height:100%;margin-bottom:0!important}
+#teacher-round-control{border-top:4px solid #13bca3!important}
+#teacher-teams{border-top:4px solid #568cc0!important}
+#teacher-round-control>h3,#teacher-teams>h3{margin:0 0 19px!important;border-bottom:1px solid #ecf1f5;padding:0 0 14px!important;font-size:17px}
+#teacher-round-control #event{max-width:520px}
+#teacher-round-control button{margin:7px 6px 0 0}
+#teacher-round-control #execute{background:#0b8d7e;color:#fff;padding:13px 17px;font-size:13px}
+#teacher-round-control #export{margin-top:12px}
+#teacher-teams .team-select{display:flex;flex-direction:column;gap:11px;background:#f7f9fc!important;border:1px solid #e5e9f0!important;border-radius:12px;padding:13px 17px}
+#teacher-teams .team-select label{margin:0!important;padding:7px 0;border-bottom:1px solid #ecf0f4;color:#344456;font-size:13px}
+#teacher-teams .team-select label:last-child{border-bottom:0}
+#teacher-codes table,#teacher-strategy table{min-width:560px}
+#teacher-history{scroll-margin-top:100px}
+#teacher-videos,#teacher-round-control,#teacher-teams,#teacher-codes,#teacher-strategy{scroll-margin-top:108px}
+
+/* Student mission entry: entirely different from old stacked hero */
+.entry-layout{display:grid;grid-template-columns:minmax(0,1.13fr) minmax(320px,.84fr);gap:22px;min-height:550px;align-items:stretch}
+.entry-story{position:relative;display:flex;flex-direction:column;overflow:hidden;isolation:isolate;min-height:550px;padding:37px 38px 28px;border-radius:18px;color:#fff;background:radial-gradient(circle at 83% 18%,#266253 0%,transparent 39%),linear-gradient(145deg,#111e30,#18384b 80%);box-shadow:0 17px 37px rgba(11,35,49,.14)}
+.entry-story:before{content:"";position:absolute;right:-110px;bottom:40px;width:370px;height:370px;border-radius:50%;border:1px solid #ffffff1b;box-shadow:0 0 0 49px #ffffff08,0 0 0 100px #ffffff07;pointer-events:none;z-index:-1}
+.entry-eyebrow{font-size:10px;font-weight:870;letter-spacing:.17em;color:#85e7cb}
+.entry-large-number{margin:48px 0 17px;font-size:clamp(70px,8vw,117px);line-height:1;letter-spacing:-.085em;font-weight:880;color:#f5fcfc}
+.entry-large-number span{color:#55dfbc;margin:0 .06em}
+.entry-story h2{font-size:clamp(29px,3.8vw,44px);line-height:1.12;color:#fff!important;font-weight:830;letter-spacing:-.055em;margin:0 0 16px;max-width:550px}
+.entry-story h2 em{display:block;color:#6ce4c5;font-style:normal}
+.entry-story p{font-size:13px;color:#bed3dc;max-width:515px;margin:0}
+.entry-metrics{display:flex;gap:8px;flex-wrap:wrap;margin:27px 0 auto;padding-top:10px}
+.entry-metrics span{display:flex;align-items:baseline;gap:7px;min-width:114px;padding:10px 12px;background:#ffffff12;border:1px solid #ffffff18;border-radius:10px;color:#c5ddda;font-size:10px}
+.entry-metrics strong{color:#fff;font-size:24px;line-height:1;font-weight:840;letter-spacing:-.035em}
+.entry-footer{display:flex;justify-content:space-between;gap:12px;padding-top:24px;margin-top:24px;border-top:1px solid #ffffff1a;font-size:10px;letter-spacing:.1em;color:#7fa8b0;font-weight:790}
+.entry-footer span{color:#9dbdc3}
+body.workspace-2026 .entry-login.card{display:flex;flex-direction:column;justify-content:center;min-height:550px;padding:35px 36px!important;border-radius:18px!important;box-shadow:0 12px 35px #0e2d490d!important;margin:0}
+.entry-form-eyebrow{font-size:10px;font-weight:850;letter-spacing:.16em;color:#0b927f}
+.entry-login h2{margin:14px 0 11px;font-size:clamp(29px,3vw,39px)!important;line-height:1.17;color:#15233a;font-weight:850}
+.entry-login p{font-size:13px;color:#718095;line-height:1.7;margin:0 0 26px}
+.entry-login label{display:block;color:#304158;font-size:12px;font-weight:800;margin:6px 0 9px}
+.entry-login input{margin-bottom:13px!important;font-size:15px!important;letter-spacing:.03em}
+body.workspace-2026 #login{width:100%;display:flex;align-items:center;justify-content:center;font-size:14px!important;min-height:49px;box-shadow:none!important;border-radius:10px}
+.entry-login p.entry-help{margin:18px 0 4px;font-size:12px}
+.entry-login .entry-help a{color:#128b7c;font-weight:750;text-decoration:none}
+.entry-login p.entry-footnote{margin-top:33px;padding-top:18px;border-top:1px solid #edf1f4;font-size:11px;color:#9aabb8}
+
+/* Student post-login area */
+.workspace-heading{margin:0 0 19px!important;padding:0!important}
+.workspace-heading .tag{font-size:10px;letter-spacing:.15em}
+.workspace-heading h2{font-size:29px!important;color:#1a293e!important;margin:4px 0 0!important}
+body.workspace-2026 #view .student-menu{display:none}
+.student-round-intro{display:flex;align-items:center;justify-content:space-between;gap:20px;border:1px solid #d9e3eb;border-left:5px solid #07b99d;background:linear-gradient(100deg,#fff,#f8fcfb);border-radius:15px;padding:22px 27px;margin:2px 0 16px}
+.student-round-intro h2{font-size:clamp(22px,2.9vw,31px);margin:7px 0!important;color:#17283f}
+.student-round-intro p{font-size:12px;color:#617487;max-width:690px;margin:0}
+.student-round-counter{display:flex;align-items:baseline;flex:none}
+.student-round-counter strong{font-size:51px;line-height:1;color:#0b927e;font-weight:850;letter-spacing:-.07em}
+.student-round-counter span{font-size:12px;color:#96a4b2;font-weight:800}
+body.workspace-2026 .roundbar{margin-bottom:24px}
+body.workspace-2026 .roundbar span{border-radius:8px;padding:11px 6px}
+body.workspace-2026 .roundbar span.current{background:#0d394c;color:#fff}
+body.workspace-2026 .roundbar span.done{background:#dff5e8;color:#147967}
+body.workspace-2026 .video-stage{border-radius:16px!important;background:linear-gradient(126deg,#102235,#153e46)!important;padding:25px 28px;margin:0 0 22px}
+body.workspace-2026 .video-stage h2{font-size:clamp(23px,3vw,33px)!important}
+body.workspace-2026 .video-window{max-width:100%;margin:16px 0}
+body.workspace-2026 .video-actions{margin-top:13px}
+body.workspace-2026 .round-quick{background:#f8fcfa!important;border:1px solid #cae9dd!important}
+body.workspace-2026 #decisions .decision-form-groups{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:15px}
+body.workspace-2026 #decisions .decision-group--market{grid-column:span 5}
+body.workspace-2026 #decisions .decision-group--investments{grid-column:span 7}
+body.workspace-2026 #decisions .decision-group--circular{grid-column:span 12}
+body.workspace-2026 #decisions button[type=submit]{min-height:49px;background:#0a8e7c!important;box-shadow:none!important}
+
+/* Tables, decisions, helper modules */
+body.workspace-2026 table{border:1px solid #e1e8ef!important;border-radius:11px!important;overflow:hidden}
+body.workspace-2026 th{background:#f4f6fa!important;font-size:10px!important;letter-spacing:.08em!important}
+body.workspace-2026 td{font-size:13px!important}
+body.workspace-2026 .card>h3:first-child{padding-bottom:13px;border-bottom:1px solid #edf1f5}
+body.workspace-2026 #resultado-final{border-top:3px solid #11b99b!important}
+body.workspace-2026 .alert{border-left:4px solid #e4b45c!important}
+body.workspace-2026 .strategos-report-shell{border:1px solid #e1e8ef!important}
+
+/* Responsive: desktop application first, compact stacked on narrow screens */
+@media(max-width:1260px){
+ .workspace-shell{grid-template-columns:222px minmax(0,1fr)}
+ .workspace-sidebar{padding-left:12px;padding-right:12px}
+ .side-brand strong{font-size:15px}
+ .dashboard-split{grid-template-columns:minmax(0,1fr) minmax(245px,.8fr)}
+ body.workspace-2026 .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .entry-layout{grid-template-columns:minmax(0,1fr) minmax(290px,.92fr)}
+ .entry-story{padding:32px}
+ .entry-large-number{font-size:75px}
+}
+@media(max-width:970px){
+ .workspace-shell{display:block}
+ .workspace-sidebar{position:relative;top:auto;height:auto;min-height:0;width:100%;padding:13px 15px;background:#111b2c!important;overflow:visible}
+ .workspace-sidebar:before{display:none}
+ .side-brand{display:flex;border:0;padding:4px 0 11px}
+ .side-brand-symbol{width:38px;height:38px;font-size:22px;border-radius:10px}
+ .side-campus,.side-section-label,.sidebar-spacer,.sidebar-progress,.sidebar-utilities,.side-footnote{display:none!important}
+ .workspace-sidebar .topnav .tabs{flex-direction:row;flex-wrap:wrap}
+ .workspace-sidebar .topnav .tabs button{flex:0 0 auto;min-height:39px!important;padding:9px 13px!important}
+ .context-nav{margin:8px 0 0;padding:7px 0 0;border-top:1px solid #ffffff13}
+ .context-nav[hidden]{display:none}
+ .workspace-sidebar .student-menu,.teacher-sidenav{display:flex!important;flex-direction:row!important;gap:5px;flex-wrap:nowrap;overflow-x:auto!important;scrollbar-width:thin}
+ .workspace-sidebar .student-menu button,.workspace-sidebar .student-menu button:nth-child(n):not(.active),.workspace-sidebar .student-menu button.active{white-space:nowrap!important;flex:0 0 auto!important;min-height:39px;padding:9px 12px!important}
+ .teacher-sidenav a{flex:0 0 auto;white-space:nowrap;padding:9px 10px}
+ body.workspace-2026 header.workspace-toolbar{top:0;min-height:61px;padding:10px 22px}
+ .toolbar-environment{display:none}
+ body.workspace-2026 .wrap.workspace-content{padding:25px 22px 65px!important}
+ .dashboard-split{grid-template-columns:1fr}
+ .dashboard-split .card{height:auto}
+ .entry-layout{min-height:0}
+ .entry-story,.entry-login.card{min-height:490px}
+}
+@media(max-width:680px){
+ .workspace-sidebar{padding:11px 12px}
+ .side-brand{padding-bottom:8px}
+ .side-brand strong{font-size:15px}
+ .side-brand>div:last-child>span{font-size:8px}
+ .workspace-sidebar .topnav .tabs button,.workspace-sidebar .topnav .tabs button.active{font-size:11px!important}
+ .workspace-sidebar .topnav .tabs button .side-item-icon{width:17px;font-size:17px}
+ body.workspace-2026 header.workspace-toolbar{min-height:57px;padding:10px 14px}
+ .toolbar-location>span{font-size:8px}
+ .toolbar-location b{font-size:12px}
+ #workspacecontext{font-size:11px}
+ .toolbar-actions{gap:4px}
+ body.workspace-2026 .workspace-toolbar #headstatus{font-size:10px;padding:6px 8px}
+ body.workspace-2026 .wrap.workspace-content{padding:15px 11px 55px!important}
+ .teacher-security-note{font-size:10px;align-items:flex-start}
+ .entry-layout{grid-template-columns:1fr;gap:13px}
+ .entry-story{min-height:370px;padding:27px 24px 23px}
+ .entry-large-number{margin:23px 0 15px;font-size:72px}
+ .entry-story h2{font-size:29px}
+ .entry-story p{font-size:12px}
+ .entry-metrics{margin:17px 0 0}
+ .entry-footer{margin-top:18px;padding-top:15px;font-size:9px}
+ body.workspace-2026 .entry-login.card{min-height:0;padding:28px 23px!important}
+ .entry-login h2{font-size:29px!important}
+ .teacher-stage{grid-template-columns:1fr;gap:16px;min-height:0;padding:23px 20px;margin-bottom:20px}
+ .teacher-stage h2{font-size:28px}
+ .teacher-stage-number{justify-self:start;display:flex;align-items:baseline;gap:10px;padding:10px 15px}
+ .teacher-stage-number strong{font-size:35px}
+ body.workspace-2026 .card{padding:19px 16px!important;margin-bottom:15px}
+ body.workspace-2026 .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ body.workspace-2026 .kpi,body.workspace-2026 .kpi:nth-child(n){min-height:91px;padding:17px 12px!important}
+ body.workspace-2026 .kpi b{font-size:20px}
+ .student-round-intro{padding:16px;gap:10px}
+ .student-round-intro h2{font-size:22px}
+ .student-round-counter strong{font-size:34px}
+ body.workspace-2026 #decisions .decision-group--market,body.workspace-2026 #decisions .decision-group--investments{grid-column:span 12}
+ body.workspace-2026 #decisions .decision-field-grid{grid-template-columns:1fr}
+ body.workspace-2026 .video-stage{padding:20px 15px}
+ .dashboard-split{gap:12px}
+}
+@media(prefers-reduced-motion:reduce){
+ .workspace-sidebar *,body.workspace-2026 .workspace-content *{transition:none!important}
+}
+@media print{
+ .workspace-sidebar,header.workspace-toolbar,.teacher-security-note{display:none!important}
+ .workspace-shell{display:block}
+ body.workspace-2026 .wrap.workspace-content{max-width:none!important;margin:0!important;padding:0!important}
+ body.workspace-2026 .card,body.workspace-2026 .teacher-stage{box-shadow:none!important}
+}
