@@ -67,7 +67,7 @@ const StrategosArchives=(()=>{
   function csvText(state){
     const cols=['Ronda','Evento','Equipo','Ventas','Cuota %','Resultado €','Tesorería €','Circularidad','Calidad','Emisiones kg CO2e','Base','Coherencia','Crisis','Puntos','Estrategia','Iniciativa','Evento secreto','Respuesta crisis'];
     const rows=[cols];
-    const safeCell=x=>{let v=String(x===null||x===undefined?'':x);if(/^[=+@\-\t\r]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"';};
+    const safeCell=x=>{let v=String(x===null||x===undefined?'':x);if(/^[=+@\-\t\r]/.test(v)&&!/^-[0-9]+(?:\\.[0-9]+)?$/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"';};
     for(const rr of state?.results||[])for(const r of rr.rows||[]){
       rows.push([rr.round,rr.event,r.name,r.sales,r.share,r.operating,r.cash,r.circular,r.quality,r.emissions,r.baseScore,r.strategyAdjustment,r.secretAdjustment??'',r.score,r.strategyChoice,r.actionChoice,r.secretEvent??'',r.secretOption??'']);
     }
